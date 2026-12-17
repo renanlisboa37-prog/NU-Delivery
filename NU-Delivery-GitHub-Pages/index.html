@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#c61828">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NU Delivery">
+  <meta name="description" content="Cervejas, destilados, vinhos, bebidas sem álcool e gelo em Belo Horizonte. Monte seu pedido de demonstração no NU Delivery.">
+  <title>NU Delivery • Bebidas em Belo Horizonte</title>
+  <link rel="icon" href="img/app-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/app-180.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="preload" as="font" href="fonts/DMSans_700Bold.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="loja.css">
+  <script defer src="vendor/qr.js"></script>
+  <script defer src="loja.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l1.3 13a1.5 1.5 0 0 1-1.5 1.6H5.2a1.5 1.5 0 0 1-1.5-1.6L5 7Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Z"/><path d="M9 8h6m-6 4h6"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.1 6.9 6.7-1 12 5.8 17.3-1 26.1 6.9 20.2 13Z"/></symbol>
+    <symbol id="all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="beer" viewBox="0 0 24 24"><path d="M4 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8m0 2h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M8 11v6m5-6v6M5 8a2.5 2.5 0 1 1 1-4.8 3 3 0 0 1 5.4-.1A3 3 0 0 1 16 4a2 2 0 1 1 0 4Z"/></symbol>
+    <symbol id="whisky" viewBox="0 0 24 24"><path d="M4.5 19 3 5h18l-1.5 14a2 2 0 0 1-2 1.8h-11a2 2 0 0 1-2-1.8ZM4 13q4-2.5 8 0t8 0"/><path d="m8 12 2-4 5 2-1.5 3.5"/></symbol>
+    <symbol id="wine" viewBox="0 0 24 24"><path d="M7.7 3h8.6l1.2 5.7a5.6 5.6 0 1 1-11 0L7.7 3Zm4.3 12v6m-4 0h8M7 9q2-1.5 5 0t5 0"/></symbol>
+    <symbol id="soft" viewBox="0 0 24 24"><path d="M5 8h14l-2 13H7L5 8Zm-1 0h16M12 8l2-5 4-1M6 13q3-2 6 0t6 0"/></symbol>
+    <symbol id="ice" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12m-9-5 9 5 9-5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="remove" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap header-row">
+      <a href="./" class="brand" aria-label="NU Delivery, início"><img src="img/app-192.png" alt="NU Delivery" width="76" height="76"></a>
+      <div class="location">
+        <svg aria-hidden="true"><use href="#pin"/></svg>
+        <div><small>Entrega em</small><strong>Belo Horizonte, MG</strong></div>
+      </div>
+      <form role="search" id="search-form">
+        <svg aria-hidden="true"><use href="#magnify"/></svg>
+        <input id="search" type="search" aria-label="Pesquisar produtos" autocomplete="off" placeholder="Buscar cerveja, cachaça, gelo..." enterkeyhint="search">
+        <button hidden id="clear" type="button" aria-label="Limpar busca"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </form>
+      <button class="orders-button" data-action="orders" aria-label="Meus pedidos">
+        <svg aria-hidden="true"><use href="#receipt"/></svg><span>Pedidos</span>
+      </button>
+      <button class="cart-button primary" data-action="cart" aria-label="Meu carrinho">
+        <svg aria-hidden="true"><use href="#bag"/></svg><span>Carrinho</span><b id="count">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="slogan">
+      <div class="wrap hero-inner">
+        <div class="copy">
+          <div class="origin"><span aria-hidden="true"></span> De Minas, com orgulho</div>
+          <h1 id="slogan">Bebida gelada<br>na sua porta, <span>uai.</span></h1>
+          <p>Cerveja trincando, cachaça da boa e gelo pra festa toda.</p>
+          <a class="explore" href="#catalogo">Ver bebidas</a>
+        </div>
+        <img src="img/balde.png" class="bucket" width="715" height="623" alt="Balde de bebidas com gelo e chapéu de palha" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="wrap catalog" id="catalogo" aria-labelledby="heading">
+      <div class="catalog-top">
+        <h2 id="heading">O que vai ser hoje?</h2>
+        <label class="sort">
+          <svg aria-hidden="true"><use href="#sort"/></svg>
+          <select id="sort-order" aria-label="Ordenar produtos">
+            <option value="default">Ordenar por</option>
+            <option value="low">Menor preço</option>
+            <option value="high">Maior preço</option>
+            <option value="name">Nome A a Z</option>
+          </select>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </label>
+      </div>
+      <nav class="filters" id="filters" aria-label="Categorias"></nav>
+      <div class="grid" id="grid"></div>
+      <p class="sr-only" id="feedback" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><b>NU Delivery</b><span>Catálogo de demonstração • Venda de bebidas alcoólicas somente para maiores de 18 anos.</span></div>
+      <button data-action="phone"><svg aria-hidden="true"><use href="#phone"/></svg>Usar no celular</button>
+    </div>
+  </footer>
+
+  <button class="cart-summary primary" data-action="cart" id="summary" hidden>
+    <span id="item-count"></span><strong>Ver carrinho</strong><span id="subtotal"></span>
+  </button>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-top">
+      <h2 id="sheet-title"></h2>
+      <button class="icon-button" aria-label="Fechar" data-action="dismiss"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="sheet-body" id="panel"></div>
+    <div class="sheet-bottom" id="bottom"></div>
+  </dialog>
+</body>
+</html>
